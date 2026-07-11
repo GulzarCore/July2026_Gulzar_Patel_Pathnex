@@ -13,7 +13,8 @@
 docker --version
 docker run ubuntu echo "Hello Worls"
 
-# Docker File
+#  Docker File
 FROM ubuntu:22.04
 CMD ["echo", "Hello world"]
+
 
