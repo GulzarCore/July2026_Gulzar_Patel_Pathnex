@@ -1,0 +1,51 @@
+# -----------------------------
+# Terraform
+# -----------------------------
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.pem
+*.key
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep provider lock file
+!.terraform.lock.hcl
+
+# -----------------------------
+# IDE / Editor
+# -----------------------------
+.vscode/
+.idea/
+
+# -----------------------------
+# OS Files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.pyc
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# Local Practice
+# -----------------------------
+Rough Practice/
+
+# -----------------------------
+# Backup Files
+# -----------------------------
+*~
+*.bak

@@ -1,0 +1,7 @@
+[pathnex]
+3.111.186.146
+
+[pathnex:vars]
+ansible_user=ec2-user
+ansible_ssh_private_key_file=/mnt/D/devops-lab/July2026_Gulzar_Patel_Pathnex/coding practice/Day02-12-July-2026/terraform/aws-key.pem
+ansible_python_interpreter=/usr/bin/python3.9
