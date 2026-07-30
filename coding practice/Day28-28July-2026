@@ -1,0 +1,44 @@
+- name: Setup VPC Peering Between Accounts
+  hosts: localhost
+  tasks:
+    - name: Create VPC peering connection
+      command: aws ec2 create-vpc-peering-connection --vpc-id vpc-12345678 --peer-vpc-id-87654321
+
+# Terraform - VPC Peering and Route Tales
+resource "aws_vpc-peering_connection" "pathnex-peering" {
+  vpc_id      = aws_vpc.pathnex_vpc.id
+  peer_vpc_id = aws_vpc.peer_vpc.id
+}
+
+resource "aws_route" "pathnex_route" {
+  route_table_id           = aws_route_table.pathnex_rt.id
+  destination_cidr_block   = "10.0.0.0/16"
+  vpc_peering_connection_id= aws_vpc_peering_connection.pathnec_peering.id
+}
+
+# Kubernates - Multy-cluster VPC Peering and network Policy 
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: 
+  name: pathnex-vpc-policy
+spec:
+  podSelector:
+    metchLabels:
+      app: pathnex-app
+  
+  ingress:
+    - from:
+      -podSelector:
+        matchLabels:
+          app: pathnec-db
+
+
+# Docker Save, Load & Backup
+
+docker save -o pathnex-nginc.tar pathnex-nginx
+
+docker load -i pathnex-nginx.tar
+
+# Bash
+docker run--rm -v pathnex-volume:/data -v $(pws):/backup ubuntu tar czf /backup pathnex-backup.tar.gz /data
